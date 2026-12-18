@@ -1,0 +1,12 @@
+.about { display: flex; align-items: flex-end; justify-content: space-between; min-height: 100vh; overflow: hidden; padding-left: 7vw; background: #2b1e61; }
+.copy { flex: 1 1 320px; align-self: center; padding: 14vh 5vw 8vh 0; }
+.copy h2 { font-size: clamp(48px, 7vw, 110px); margin: 18px 0; }
+.copy p { max-width: 420px; line-height: 1.7; margin-bottom: 24px; }
+.face { flex: 0 1 54vw; width: 54vw; max-width: 100vh; min-width: 0; height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 58% 78% at 50% 68%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 78% at 50% 68%, #000 62%, transparent 100%); }
+@media (max-width: 700px) {
+  .about { flex-direction: column; align-items: center; padding: 0 6vw; }
+  .copy { flex: none; }
+  .face { flex: none; width: 100%; }
+}

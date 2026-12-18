@@ -1,0 +1,9 @@
+.section { position: relative; height: 420vh; background: #14122e; }
+.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: linear-gradient(#17153a, #4b4684); }
+.track { display: flex; align-items: center; gap: 8vw; width: max-content; height: 100%; padding: 0 8vw; }
+.track h2 { width: max-content; font-size: clamp(40px, 6vw, 92px); }
+.step { width: 300px; }
+.step b { display: block; font-size: clamp(90px, 11vw, 170px); font-stretch: 125%; line-height: 1; }
+.step h3 { margin: 12px 0; font-size: 26px; }
+.step p { opacity: 0.8; line-height: 1.6; }
+.wave { position: absolute; left: 0; bottom: 8vh; width: 100%; height: 18vh; }

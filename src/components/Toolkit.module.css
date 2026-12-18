@@ -1,0 +1,10 @@
+.toolkit { display: flex; flex-wrap: wrap; align-items: center; gap: 4vw; min-height: 100vh; padding: 14vh 6vw; background: linear-gradient(#14122e, #514c8c); }
+.copy { flex: 1 1 340px; }
+.copy h2 { font-size: clamp(36px, 5vw, 76px); margin: 16px 0 40px; }
+.name { font-size: 34px; font-weight: 800; font-stretch: 125%; }
+.description { margin-top: 8px; min-height: 48px; opacity: 0.8; }
+.board { flex: 1 1 480px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 22px; border-radius: 22px; background: #2b2760;
+  transform: perspective(1100px) rotateX(32deg) rotateZ(-5deg); box-shadow: 0 40px 0 -12px #1b1842, 0 70px 70px #0008; }
+.board button { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 12px; background: #f1eff8; color: #1c1a3a; font: 700 clamp(9px, 1.1vw, 15px) var(--font-sans); box-shadow: 0 10px 0 #9d99c0; cursor: pointer; transition: 0.12s; }
+.board button.down { transform: translateY(8px); box-shadow: 0 2px 0 #9d99c0; background: #ffd66b; }
+@media (max-width: 700px) { .board { flex-basis: 100%; gap: 6px; padding: 10px; } }
