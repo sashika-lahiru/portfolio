@@ -24,12 +24,14 @@ export default function ParticleName({ text, active }: { text: string; active: b
     let raf = 0;
     const draw = () => {
       g.clearRect(0, 0, width, height);
+      let far = 0;
       for (const dot of dots) {
         dot.x += (dot.tx - dot.x) * 0.06;
         dot.y += (dot.ty - dot.y) * 0.06;
+        far = Math.max(far, Math.abs(dot.tx - dot.x) + Math.abs(dot.ty - dot.y));
         g.fillRect(dot.x, dot.y, 4, 4);
       }
-      raf = requestAnimationFrame(draw);
+      if (far > 0.4) raf = requestAnimationFrame(draw);
     };
     draw();
     return () => cancelAnimationFrame(raf);

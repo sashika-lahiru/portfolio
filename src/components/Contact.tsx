@@ -1,4 +1,5 @@
 "use client";
+import Words from "./Words";
 import { PointerEvent, useEffect, useRef, useState } from "react";
 import { profile, tags } from "@/data/portfolio";
 import s from "./Contact.module.css";
@@ -19,14 +20,16 @@ export default function Contact() {
       x: 40 + ((i * 137) % Math.max(200, window.innerWidth - 220)), y: -80 - i * 60,
       vx: ((i % 3) - 1) * 1.5, vy: 0, tilt: ((i * 23) % 30) - 15, drag: false, lastX: 0, lastY: 0, moved: 0,
     }));
-    let raf = 0;
-    const step = () => {
-      const width = box.clientWidth, floor = box.clientHeight - 100;
+    let raf = 0, last = 0;
+    const step = (now = performance.now()) => {
+      const f = last ? Math.min(2, (now - last) * 0.06) : 1; // 1 = one 60 Hz frame
+      last = now;
+      const width = box.clientWidth, floor = (box.querySelector("footer")?.offsetTop ?? box.clientHeight - 100) - 10;
       const list = bodies.current.map((body, i) => ({ body, el: pills.current[i]! }));
       for (const { body, el } of list) {
-        if (!body.drag) { body.vy += 0.5; body.x += body.vx; body.y += body.vy; }
+        if (!body.drag) { body.vy += 0.5 * f; body.x += body.vx * f; body.y += body.vy * f; }
         const w = el.offsetWidth, h = el.offsetHeight;
-        if (body.y > floor - h) { body.y = floor - h; body.vy *= -0.35; body.vx *= 0.9; }
+        if (body.y > floor - h) { body.y = floor - h; body.vy = body.vy > 1.5 ? body.vy * -0.35 : 0; body.vx *= 0.9; }
         if (body.x < 0 || body.x > width - w) { body.x = Math.max(0, Math.min(width - w, body.x)); body.vx *= -0.6; }
       }
       for (let i = 0; i < list.length; i++)
@@ -48,6 +51,7 @@ export default function Contact() {
     };
     const watcher = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(raf);
+      last = 0;
       if (entry.isIntersecting) step();
     }, { threshold: 0.2 });
     watcher.observe(box);
@@ -74,8 +78,8 @@ export default function Contact() {
   const subject = picked.length ? `?subject=${encodeURIComponent(`Project: ${picked.join(", ")}`)}` : "";
   return (
     <section id="contact" ref={section} className={s.contact}>
-      <p className="kicker">START A PROJECT</p>
-      <h2>Got a project?<br /><span className="outline">Let&apos;s talk.</span></h2>
+      <p className="kicker" data-fx="up">START A PROJECT</p>
+      <h2 data-fx="words"><Words text="Got a project?" /><br /><span className="outline"><Words text="Let's talk." from={3} /></span></h2>
       {tags.map((tag, i) => (
         <button key={tag} type="button" ref={(el) => { pills.current[i] = el; }} aria-pressed={picked.includes(tag)}
           className={`${s.pill} ${picked.includes(tag) ? s.picked : ""}`}
@@ -83,7 +87,7 @@ export default function Contact() {
           {tag}
         </button>
       ))}
-      <footer className={s.footer}>
+      <footer className={s.footer} data-fx="up">
         <a className={s.send} href={`mailto:${profile.email}${subject}`}>Send a message →</a>
         <a href={profile.github}>GitHub</a>
         <a href={profile.linkedin}>LinkedIn</a>

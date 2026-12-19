@@ -1,4 +1,5 @@
 "use client";
+import Words from "./Words";
 import { useEffect, useRef } from "react";
 import { profile } from "@/data/portfolio";
 import { loadFrames, paint } from "@/lib/motion";
@@ -12,7 +13,7 @@ export default function About() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const frames = loadFrames("turn", FRAMES, "jpg");
+    const frames = loadFrames("turn2", FRAMES, "webp");
     let want = FRONT, shown = FRONT, drawn = -1, raf = 0;
     const move = (e: PointerEvent) => {
       const box = ref.current?.getBoundingClientRect();
@@ -40,10 +41,10 @@ export default function About() {
   return (
     <section id="about" className={s.about}>
       <div className={s.copy}>
-        <p className="kicker">ABOUT ME</p>
-        <h2>Hi, I&apos;m<br /><span className="outline">Saranga.</span></h2>
-        <p>{profile.about}</p>
-        <p className="kicker">MOVE YOUR MOUSE. I&apos;M WATCHING.</p>
+        <p className="kicker" data-fx="up">ABOUT ME</p>
+        <h2 data-fx="words"><Words text="Hi, I'm" /><br /><span className="outline"><Words text="Saranga." from={2} /></span></h2>
+        <p data-fx="up">{profile.about}</p>
+        <p className="kicker" data-fx="up">MOVE YOUR MOUSE. I&apos;M WATCHING.</p>
       </div>
       <canvas ref={ref} width={780} height={704} className={s.face} role="img" aria-label={`${profile.name} turning to follow the pointer`} />
     </section>

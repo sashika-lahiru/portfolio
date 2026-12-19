@@ -1,0 +1,32 @@
+/* In the space beside the laptop, which is about 50vw - 67vh wide because the laptop's size follows the screen height. */
+.facts, .badges { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; list-style: none; pointer-events: none; }
+.facts { left: 3vw; width: clamp(150px, calc(50vw - 67vh - 4vw), 290px); gap: 3vh; }
+.badges { right: 5vw; align-items: center; gap: 4vh; }
+
+/* entrance uses translate and scale, the slow float uses transform, so the two never fight */
+.facts li { padding: 2vh 1.2vw; border: 1px solid #ffffff2e; border-radius: 18px; background: #151517f0; color: #fff; box-shadow: 0 16px 30px #0006;
+  animation: slide 0.8s calc(var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1) both, float 7s calc(var(--i) * -2.3s) ease-in-out infinite; }
+.facts small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; opacity: 0.6; }
+.facts b { display: block; font-size: clamp(15px, 1.15vw, 22px); font-weight: 800; line-height: 1.25; }
+
+.badges li { display: grid; place-content: center; justify-items: center; gap: 6px; width: clamp(92px, 14vh, 136px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #141415; box-shadow: 0 16px 30px #0006;
+  font-size: clamp(11px, 1.6vh, 15px); font-weight: 800;
+  animation: pop 0.8s calc(0.15s + var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1) both, float 7s calc(-1s - var(--i) * 2.3s) ease-in-out infinite; }
+.badges svg { width: 34%; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes slide { from { opacity: 0; translate: -60px 0; } }
+@keyframes pop { from { opacity: 0; scale: 0.5; translate: 40px 0; } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+
+/* squarer windows leave no room beside the laptop */
+@media (max-aspect-ratio: 18/10) { .facts, .badges { display: none; } }
+/* phones have empty space above the laptop instead */
+@media (max-width: 700px) {
+  .facts, .badges { display: flex; bottom: auto; justify-content: flex-start; }
+  .facts { top: 130px; left: 6vw; width: 88vw; gap: 8px; }
+  .facts li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; text-align: right; }
+  .facts small { margin: 0; }
+  .facts b { font-size: 14px; }
+  .badges { top: 328px; left: 0; right: 0; flex-direction: row; justify-content: center; gap: 14px; }
+  .badges li { width: 84px; font-size: 11px; }
+}

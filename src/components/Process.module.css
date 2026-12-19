@@ -1,9 +1,60 @@
-.section { position: relative; height: 420vh; background: #14122e; }
-.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: linear-gradient(#17153a, #4b4684); }
-.track { display: flex; align-items: center; gap: 8vw; width: max-content; height: 100%; padding: 0 8vw; }
-.track h2 { width: max-content; font-size: clamp(40px, 6vw, 92px); }
-.step { width: 300px; }
-.step b { display: block; font-size: clamp(90px, 11vw, 170px); font-stretch: 125%; line-height: 1; }
-.step h3 { margin: 12px 0; font-size: 26px; }
-.step p { opacity: 0.8; line-height: 1.6; }
-.wave { position: absolute; left: 0; bottom: 8vh; width: 100%; height: 18vh; }
+/* a tall section whose content stays on screen: scrolling moves through the steps one by one */
+.section { position: relative; height: 520vh; background: #0c0c0d; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; display: flex; flex-direction: column; padding-top: max(104px, 13vh); background: linear-gradient(#0c0c0d, #262629); }
+
+/* same headline size and margins as the toolkit */
+.head { position: relative; padding: 0 6vw; }
+.head h2 { margin-top: 14px; font-size: clamp(34px, min(6.6vw, 11.5vh), 132px); line-height: 0.98; }
+.count { position: absolute; top: 0; right: 6vw; display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 800; letter-spacing: 3px; }
+.count i { --p: 0; width: clamp(90px, 10vw, 190px); height: 2px; background: #ffffff2e; }
+.count i::after { content: ""; display: block; height: 100%; background: #fff; box-shadow: 0 0 10px #fff; transform: scaleX(var(--p)); transform-origin: 0 50%; transition: transform 0.3s; }
+
+/* --pitch: from one step to the next. --lead: how far into a step its dot sits. --f: the step on screen */
+.stage { --pitch: 44vw; --lead: 12vw; position: relative; flex: 1; min-height: 0; }
+.track { position: absolute; inset: 0; transform: translateX(calc(var(--f) * var(--pitch) * -1)); transition: transform 0.75s cubic-bezier(0.6, 0, 0.2, 1); will-change: transform; }
+
+.step { position: absolute; z-index: 1; top: 3vh; left: calc(6vw + var(--i) * var(--pitch)); width: min(36vw, 640px); }
+.step b { display: block; font-size: clamp(90px, 22vh, 260px); font-weight: 800; font-stretch: 125%; line-height: 0.95; opacity: 0; translate: 0 6vh; }
+.step h3 { margin-top: 2vh; font-size: clamp(28px, min(3.4vw, 6vh), 68px); font-weight: 800; font-stretch: 125%; line-height: 1.1; }
+.step p { max-width: 26em; margin-top: 1vh; font-size: clamp(15px, min(1.25vw, 2.5vh), 23px); line-height: 1.55; text-wrap: pretty; }
+.chip { display: inline-flex; align-items: center; gap: 14px; margin-top: 2vh; padding: 5px 22px 5px 5px; border: 1px solid #ffffff40; border-radius: 99px; font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; white-space: nowrap; }
+.chip small { padding: 8px 16px; border-radius: 99px; background: #fff; color: #111; font-size: 11px; }
+.end { top: 9vh; }
+.end h3 { font-size: clamp(40px, min(6vw, 10vh), 116px); }
+
+/* only the step you are on is bright; the next one waits, faded */
+.step h3, .step p, .step .chip { opacity: 0.22; transition: opacity 0.5s; }
+.step b { transition: opacity 0.5s, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.on b { opacity: 1; translate: 0 0; }
+.on h3, .on .chip { opacity: 1; }
+.on p { opacity: 0.8; }
+
+/* the line travels with the steps. --units is its length in steps */
+.wave { position: absolute; bottom: 3vh; left: calc(6vw + var(--lead) - var(--pitch)); width: calc(var(--units) * var(--pitch)); height: 11vh; pointer-events: none; }
+.wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; stroke-linecap: round; }
+.dim { opacity: 0.2; }
+/* cut off on the right, just at the current dot */
+.lit { clip-path: inset(-40px calc(100% - (var(--f) + 1) * var(--pitch)) -40px 0); transition: clip-path 0.75s cubic-bezier(0.6, 0, 0.2, 1); }
+.dot { position: absolute; left: calc((var(--i) + 1) * var(--pitch)); width: 12px; height: 12px; border-radius: 50%; background: #6a6a6f; translate: -50% -50%; transition: scale 0.4s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.4s; }
+.passed { background: #fff; box-shadow: 0 0 14px #ffffffb0; }
+.now { scale: 1.8; }
+.now::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(#ffffff80, transparent 68%); animation: halo 2.2s ease-in-out infinite; }
+@keyframes halo { 50% { transform: scale(1.7); opacity: 0.35; } }
+
+/* short laptop screens */
+@media (max-height: 760px) {
+  .step b { font-size: clamp(80px, 18vh, 200px); }
+  .step h3 { margin-top: 1vh; }
+  .chip { margin-top: 1.4vh; }
+}
+
+@media (max-width: 700px) {
+  .head h2 { font-size: 28px; }
+  .count i { display: none; }
+  .stage { --pitch: 88vw; --lead: 18vw; }
+  .step { width: 78vw; }
+  .step b { font-size: clamp(90px, 17vh, 150px); }
+  .step h3 { font-size: 34px; }
+  .step p { font-size: 16px; }
+  .end h3 { font-size: 40px; }
+}

@@ -1,0 +1,28 @@
+/* Placed from the figure's middle (50vw + --shift) in vh, because the figure's size follows the screen height. */
+.callout { z-index: 2; color: #fff; font: 400 clamp(18px, 3.2vh, 32px) / 1.1 var(--font-script); white-space: nowrap; text-shadow: 0 2px 14px #000, 0 0 4px #0009;
+  translate: calc(var(--x) * 36px) calc((var(--y) + 0.5) * 12px); will-change: translate, transform; animation: drift 6s 5s ease-in-out infinite; }
+.left { animation-delay: 6.5s; }
+/* the words are written on from the left, like the tagline */
+.note { display: block; rotate: -4deg; animation: write 1.2s 2.9s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+.right .note { rotate: 4deg; }
+.left .note { animation-delay: 3.6s; }
+.note b { display: block; font-size: 1.18em; font-weight: 400; }
+.note small { display: block; font-size: 0.85em; opacity: 0.85; }
+.callout svg { position: absolute; overflow: visible; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 4px #000a); pointer-events: none; }
+/* paths are one unit long, so animating the offset draws them */
+.callout path { stroke-dasharray: 1; animation: draw 0.9s 3.8s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+.callout path + path { animation-delay: 4.65s; animation-duration: 0.35s; }
+
+.right { left: calc(50vw + var(--shift) + 25vh); top: 20vh; }
+.right svg { right: calc(100% + 6px); top: 50%; width: 15vh; height: 7.5vh; }
+.left { right: calc(50vw - var(--shift) + 19vh); top: 30vh; }
+.left svg { left: calc(100% - 9vh); top: calc(100% + 6px); width: 9vh; height: 11vh; }
+.left path { animation-delay: 4.5s; }
+.left path + path { animation-delay: 5.35s; }
+
+@keyframes write { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -8% -30% 0); } }
+@keyframes drift { 50% { transform: translateY(-8px); } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+
+/* no room beside the figure on phones and narrow windows */
+@media (max-width: 1100px), (max-aspect-ratio: 4/3) { .callout { display: none; } }
