@@ -26,3 +26,14 @@
 
 /* no room beside the figure on phones and narrow windows */
 @media (max-width: 1100px), (max-aspect-ratio: 4/3) { .callout { display: none; } }
+
+/* phones and tablets held upright: the figure is big and low, so the notes go in the empty space above and beside its head.
+   --head is how far the middle of the head is above the bottom of the screen (it follows the width). */
+@media (max-aspect-ratio: 1/1) {
+  .callout { --head: 76vw; display: block; font-size: clamp(16px, 4.7vw, 32px); white-space: normal; }
+  .right { left: 55vw; right: 4vw; top: auto; bottom: calc(var(--head) - 2vw); }
+  .right svg { right: calc(100% + 4px); top: 40%; width: 13vw; height: 7vw; }
+  .left { left: auto; right: 6vw; top: 12vh; text-align: right; }
+  .left svg { display: none; }
+}
+@media (max-width: 700px) { .callout { --head: 98vw; } }

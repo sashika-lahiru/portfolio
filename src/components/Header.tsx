@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 import s from "./Header.module.css";
 
 const LINKS = ["skills", "process", "contact"];
@@ -38,18 +38,37 @@ export default function Header() {
     return () => watch.disconnect();
   }, [active]);
 
+  // Skills sits after the whole laptop scene: go straight there (a smooth scroll would play the scene and land half way through its zoom)
+  const markJump = () => {
+    // tells the laptop scene this is a link, not hand scrolling: it goes straight to its final state instead of playing
+    const root = document.documentElement;
+    root.dataset.jump = "1";
+    setTimeout(() => delete root.dataset.jump, 1600);
+  };
+  const jumpToSkills = (e: MouseEvent<HTMLAnchorElement>) => {
+    const el = document.getElementById("skills");
+    if (!el) return;
+    markJump();
+    e.preventDefault();
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    el.scrollIntoView();
+    root.style.scrollBehavior = "";
+    history.replaceState(null, "", "#skills");
+  };
+
   return (
     <header className={s.header}>
-      <a href="#work" className={s.mono} aria-label="Back to top">SL.</a>
+      <a href="#work" className={s.mono} aria-label="Back to top" onClick={markJump}>SL.</a>
       <nav ref={menu} className={s.menu}>
         <span className={s.thumb} aria-hidden="true" />
         {LINKS.map((id) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>
+          <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined} onClick={id === "skills" ? jumpToSkills : markJump}>
             {id[0].toUpperCase() + id.slice(1)}
           </a>
         ))}
       </nav>
-      <a href="#contact" className={s.talk}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
+      <a href="#talk" className={s.talk} onClick={markJump}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
     </header>
   );
 }

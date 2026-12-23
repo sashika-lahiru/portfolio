@@ -26,19 +26,29 @@ export const card = {
 };
 
 export const projects = [
-  { theme: "noir", label: "Noir Atelier", title: "Baby & Me",
-    facts: [["Platform", "Mobile app"], ["Built with", "Flutter · Laravel"], ["Status", "Ministry of Health review"]], badges: [["phone", "Flutter"], ["server", "Laravel"], ["heart", "Health"]],
-    text: "A digital vaccination record app in Flutter and Laravel, under Ministry of Health review." },
-  { theme: "orange", label: "Orange Persona", title: "Qpid",
-    facts: [["Platform", "Web app"], ["Built with", "Next.js"], ["Launched for", "Valentine's Day"]], badges: [["code", "Next.js"], ["globe", "Web"], ["gift", "Gifting"]],
-    text: "A Next.js social gifting app, launched for Valentine's Day." },
-  { theme: "particle", label: "Particle Gallery", title: "HUTCH eSIM",
+  { screen: "meribel", title: "Baby & Me",
+    facts: [["Platform", "Mobile app"], ["Built with", "Flutter · Laravel · MySQL"], ["Status", "Ministry of Health review"]], badges: [["phone", "Flutter"], ["server", "Laravel"], ["db", "MySQL"]],
+    text: "Sri Lanka's paper vaccination record book as a secure mobile app, with automatic schedules and push reminders." },
+  { screen: "esim", title: "HUTCH eSIM portal",
     facts: [["Platform", "Management portal"], ["Built with", "React · Golang"], ["Company", "FinTech Hive"]], badges: [["code", "React"], ["server", "Golang"], ["sim", "eSIM"]],
-    text: "eSIM management portal in React and Golang, built at FinTech Hive." },
-  { theme: "light", label: "Editorial Light", title: "SAYTTC",
-    facts: [["Platform", "Website"], ["Feature", "Live match updates"], ["Visit", "sayttc.com"]], badges: [["globe", "Web"], ["live", "Live"], ["paddle", "Sport"]],
-    text: "South Asian Youth Table Tennis Championships website with live match updates: sayttc.com" },
+    text: "Features for HUTCH's eSIM management portal: responsive React screens and the Golang logic and APIs behind them." },
+  { screen: "crm", title: "Cleveri CRM",
+    facts: [["Platform", "Web app"], ["Built with", "React · Tailwind · Vite"], ["Company", "FinTech Hive"]], badges: [["code", "React"], ["layout", "Tailwind"], ["bolt", "Vite"]],
+    text: "Real-time customer tracking, agent management and analytics, built with a cross-functional team." },
+  { screen: "auditorium", title: "Auditorium Reservation",
+    facts: [["Platform", "Web app"], ["Built with", "Laravel · MySQL"], ["My role", "Scrum Master & full-stack"]], badges: [["server", "Laravel"], ["db", "MySQL"], ["calendar", "Booking"]],
+    text: "Replaced paper bookings for the Prof. Dayananda Somasundara Auditorium at the university's Faculty of Social Sciences. A conflict engine stops double bookings and handles approvals." },
+  { screen: "sitharana", title: "Sitharana",
+    facts: [["Platform", "Web app"], ["Built with", "Laravel · Bootstrap"], ["Client", "Sabaragamuwa University"]], badges: [["server", "Laravel"], ["calendar", "Booking"], ["users", "Counsellors"]],
+    text: "Booking site for a university counselling centre: pick a counsellor and a free 50-minute session." },
 ] as const;
+
+/** Projects you can open and use today, by screen name. The laptop shows a button to visit them. */
+export const liveLinks: Record<string, string> = {
+  meribel: "https://meribel.lk",
+  auditorium: "http://auditorium2.sab.ac.lk",
+  sitharana: "https://sitharana.sab.ac.lk",
+};
 
 /** name, what it is for, group, the letters on its key */
 export const skills: [string, string, string, string][] = [
@@ -57,3 +67,49 @@ export const steps = [
 ];
 
 export const tags = ["Web app", "Mobile app", "Dashboard", "Landing page", "REST API", "E-commerce", "UI design", "Booking system", "CRM", "Flutter", "React", "Golang"];
+
+/** The two pages of the open book after the laptop scene. Check these against your CV before sharing. */
+export const education = [
+  { when: "2022", title: "BSc (Hons) in Computing & Information Systems", text: "Sabaragamuwa University of Sri Lanka. Final year, results pending." },
+  { when: "Jan 2025", title: "Vice Chair, IEEE Computer Society", text: "Leading a community of 200+ student members." },
+  { when: "Feb 2025", title: "Intern, FinTech Hive", text: "First professional work on real banking software." },
+  { when: "Aug 2025", title: "Associate Software Engineer, FinTech Hive", text: "Where I work now." },
+];
+
+export const achievements = [
+  { when: "2025", title: "Best Innovative Product", text: "SLASSCOM, for BabyChart." },
+  { when: "2025", title: "Best Startup, Provincial", text: "SLASSCOM Awards." },
+  { when: "2024", title: "1st Runner-Up", text: "TADHack, telecom hackathon." },
+  { when: "Event", title: "CodeQuest Hackathon v1.0", text: "Over 100 participants." },
+];
+
+// The two extra spreads of the book (turn the page in the Story section). Photos are in /public/gallery.
+export type BookItem = { when: string; title: string; text: string };
+export type BookPhoto = { src: string; w: number; h: number; alt: string; caption: string };
+export type BookPage = { label: string; items: BookItem[]; photos?: BookPhoto[] };
+export const bookSpreads: { left: BookPage; right: BookPage }[] = [
+  {
+    left: { label: "MOMENTS", items: [], photos: [
+      { src: "/gallery/tadhack-2024.webp", w: 650, h: 342, alt: "The team with the 1st Runner Up board at TADHack Sri Lanka 2024", caption: "TADHack Sri Lanka 2024 · 1st Runner-Up" },
+      { src: "/gallery/slasscom-2025.webp", w: 650, h: 404, alt: "The team with certificates at the SLASSCOM National Ingenuity Awards 2025", caption: "SLASSCOM National Ingenuity Awards 2025" },
+    ] },
+    right: { label: "LAUNCHES", items: [], photos: [
+      { src: "/gallery/auditorium-launch.webp", w: 650, h: 432, alt: "Receiving a letter at Sabaragamuwa University for the Hall Reservation System", caption: "Hall Reservation System · Sabaragamuwa University" },
+      { src: "/gallery/sitharana-launch.webp", w: 590, h: 341, alt: "Handing over the Sitharana Counselling System at Sabaragamuwa University", caption: "Sitharana Counselling System" },
+    ] },
+  },
+  {
+    left: { label: "TEAMS & ROLES", items: [
+      { when: "Founder", title: "Co-Founder, GenO3", text: "A startup built around React, Golang and Flutter." },
+      { when: "Event", title: "IT Officer, SAYTTC 2024", text: "South Asian Youth Table Tennis Championship: IT setup, connectivity, live streaming and digital scoring." },
+      { when: "Agile", title: "Scrum Master, Auditorium Reservation", text: "Led the team and built the full stack." },
+      { when: "Team", title: "Sitharana Counselling System", text: "Digitalising the university's counselling service, with a team of six." },
+    ] },
+    right: { label: "WHAT I SHIPPED", items: [
+      { when: "Web", title: "Hall Reservation System", text: "For the Prof. Dayananda Somasundara Auditorium, Faculty of Social Sciences." },
+      { when: "Web", title: "Sitharana", text: "Pick a counsellor and a free 50-minute session." },
+      { when: "Mobile", title: "Baby & Me", text: "Sri Lanka's vaccination record book as a mobile app." },
+      { when: "Portal", title: "HUTCH eSIM portal", text: "React screens and Golang APIs at FinTech Hive." },
+    ] },
+  },
+];

@@ -21,37 +21,67 @@
 .groups span { transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .groups button[aria-current] span { translate: 12px 0; }
 
-/* the keyboard, tipped back. --rx and --ry follow the pointer */
-.board { --rx: 0deg; --ry: 0deg; align-self: center; justify-self: end; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; width: min(100%, 76vh); padding: 20px; border: 1px solid #ffffff17; border-radius: 26px; background: #161618;
-  box-shadow: 0 24px 0 -8px #0a0a0b, 0 46px 54px #0009; transform: perspective(1500px) rotateX(calc(20deg + var(--ry))) rotateY(var(--rx)) rotateZ(-2deg); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.board button, .space { border: 1px solid #ffffff1f; border-radius: 14px; background: linear-gradient(#313135, #222224); color: #f3f3f3; cursor: pointer; box-shadow: 0 9px 0 #0b0b0c, 0 14px 18px #0005;
-  transition: translate 0.16s ease-out, box-shadow 0.16s, background-color 0.16s, color 0.16s; }
-.board button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%; aspect-ratio: 1 / 0.76; min-width: 0; }
+/* the keyboard: a real 3D slab, tipped back. --rx and --ry follow the pointer.
+   Every key is a cap standing --z above the plate, with its own walls, and sinks when pressed (--k goes 1 to 0.2) */
+.board { --rx: 0deg; --ry: 0deg; --z: 24px; --c: 40px; position: relative; align-self: center; justify-self: end; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; width: min(100%, 72vh); padding: 22px; translate: -2vw -7vh; border: 1px solid #ffffff22; border-radius: 16px;
+  background: linear-gradient(150deg, #2a2a2e, #151517 60%); transform-style: preserve-3d; transform: perspective(1700px) rotateX(calc(40deg + var(--ry))) rotateY(var(--rx)) rotateZ(-7deg); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+/* the thick body of the keyboard: front and side walls, and the floor with its shadow */
+.board::before { content: ""; position: absolute; left: 16px; right: 16px; top: 100%; height: var(--c); transform-origin: top; transform: rotateX(-90deg); background: linear-gradient(#303034, #101012); }
+.board::after { content: ""; position: absolute; inset: 0; border-radius: 16px; background: #050506; transform: translateZ(calc(var(--c) * -1)); box-shadow: 0 40px 90px 14px #000c; }
+.wl, .wr { position: absolute; top: 16px; bottom: 16px; width: var(--c); }
+.wl { right: 100%; transform-origin: right; transform: rotateY(-90deg); background: linear-gradient(90deg, #0d0d0f, #1c1c1f); }
+.wr { left: 100%; transform-origin: left; transform: rotateY(90deg); background: linear-gradient(90deg, #232326, #0d0d0f); }
+
+.board button, .space { --k: 1; position: relative; transform-style: preserve-3d; transform: translateZ(calc(var(--k) * var(--z))); border: 1px solid #ffffff26; border-radius: 9px; color: #f3f3f3; cursor: pointer;
+  background: radial-gradient(150% 110% at 50% 0%, #4a4a50, #2b2b2f 70%); box-shadow: inset 0 1px 0 #ffffff33, inset 0 -5px 9px #0000004d;
+  transition: --k 0.24s cubic-bezier(0.3, 1.9, 0.5, 1), border-color 0.16s, color 0.16s; }
+.board button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%; aspect-ratio: 1 / 0.8; min-width: 0; }
 .board button b { font: 400 clamp(17px, min(2vw, 3.6vh), 36px) / 1 var(--font-display); letter-spacing: 1px; }
 .board button span { font: 600 clamp(9px, min(0.8vw, 1.5vh), 14px) var(--font-sans); opacity: 0.7; }
+/* the walls of each key: front (::before), left and right */
+.board button::before, .space::before { content: ""; position: absolute; left: 6px; right: 6px; top: 100%; height: var(--z); transform-origin: top; transform: rotateX(-90deg) scaleY(var(--k)); background: linear-gradient(#1d1d20, #0a0a0b); }
+.kl, .kr { position: absolute; top: 6px; bottom: 6px; width: var(--z); }
+.kl { right: 100%; transform-origin: right; transform: rotateY(-90deg) scaleX(var(--k)); background: linear-gradient(90deg, #0a0a0b, #19191b); }
+.kr { left: 100%; transform-origin: left; transform: rotateY(90deg) scaleX(var(--k)); background: linear-gradient(90deg, #19191b, #0a0a0b); }
 /* the other keys of the same group glow faintly */
-.board button.lit { border-color: #ffffff85; background: linear-gradient(#48484d, #323236); }
-.board button.down { translate: 0 7px; border-color: #fff; background: #fff; color: #111; box-shadow: 0 2px 0 #9a9a9e, 0 0 34px #ffffff66; transition-timing-function: cubic-bezier(0.3, 2.4, 0.5, 1), ease, ease, ease; }
+.board button.lit { border-color: #ffffff85; background: radial-gradient(150% 110% at 50% 0%, #66666c, #3b3b40 70%); }
+.board button.lit::before { background: linear-gradient(#37373b, #151517); }
+/* the pressed key sinks and turns white */
+.board button.down, .space:hover { --k: 0.2; border-color: #fff; background: #fff; color: #111; box-shadow: inset 0 -4px 8px #00000022, 0 0 40px #ffffff66; }
+.board button.down::before, .space:hover::before { background: linear-gradient(#c4c4c8, #8f8f94); }
+.board button.down .kl, .space:hover .kl { background: linear-gradient(90deg, #7d7d82, #a8a8ac); }
+.board button.down .kr, .space:hover .kr { background: linear-gradient(90deg, #a8a8ac, #7d7d82); }
 /* the click: a ring leaving the key. It sits on ::after so the key's own entrance animation never restarts */
-.board button.down::after { content: ""; position: absolute; inset: -2px; border: 2px solid #fff; border-radius: inherit; pointer-events: none; animation: click 0.5s ease-out both; }
-@keyframes click { from { opacity: 0.9; } to { opacity: 0; scale: 1.28; } }
-.space { grid-column: 2 / -2; margin-top: 4px; padding: 0.9em; font: 700 clamp(10px, 0.8vw, 13px) var(--font-sans); letter-spacing: 4px; text-align: center; }
-.space:hover { translate: 0 3px; background: #fff; color: #111; box-shadow: 0 5px 0 #9a9a9e; }
+.board button.down { transition-delay: var(--w, 0ms); }
+.board button.down::after { content: ""; position: absolute; inset: -2px; border: 2px solid #fff; border-radius: inherit; pointer-events: none; animation: click 0.5s ease-out var(--w, 0ms) both; }
+@keyframes click { 0% { opacity: 0; } 1% { opacity: 0.9; } 100% { opacity: 0; scale: 1.28; } }
+/* keys drop onto the board (opacity is left alone on purpose, it would flatten the 3D) */
+.board.board[data-in] button { animation: land 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+@keyframes land { from { scale: 0.5; translate: 0 -30px; } }
+.space { grid-column: 2 / -2; margin-top: 6px; padding: 0.9em; font: 700 clamp(10px, 0.8vw, 13px) var(--font-sans); letter-spacing: 4px; text-align: center; }
 
 /* short laptop screens: flatter keys, so the board stays under the headline */
 @media (min-width: 901px) and (max-height: 760px) {
-  .board { gap: 8px; padding: 14px; }
-  .board button { aspect-ratio: 1 / 0.68; border-radius: 11px; }
+  .board { gap: 9px; padding: 16px; --z: 18px; --c: 30px; }
+  .board button { aspect-ratio: 1 / 0.68; }
   .space { padding: 0.7em; }
 }
 
+@media (max-width: 900px) and (max-height: 700px) {
+  .board button { aspect-ratio: 1 / 0.68; }
+  .pressing { padding: 0.8vh 0; }
+}
 @media (max-width: 900px) {
   .pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); row-gap: 3vh; padding: 80px 6vw 2vh; }
   .head h2 { font-size: clamp(28px, min(9vw, 5.4vh), 60px); }
-  .board { grid-row: 2; justify-self: stretch; width: 100%; gap: 6px; padding: 10px; border-radius: 18px; transform: none; }
-  .board button { aspect-ratio: 1 / 0.82; border-radius: 10px; box-shadow: 0 4px 0 #0b0b0c; }
-  .board button.down { translate: 0 3px; box-shadow: 0 1px 0 #9a9a9e; }
-  .space { grid-column: 1 / -1; }
+  .board { --z: 10px; --c: 18px; grid-row: 2; justify-self: stretch; translate: 0 0; width: calc(100% - 8px); gap: 7px; padding: 12px; border-radius: 10px; transform: perspective(900px) rotateX(34deg) rotateZ(-3deg); }
+  .board::before { left: 10px; right: 10px; }
+  .wl, .wr { top: 10px; bottom: 10px; }
+  .board::after { border-radius: 10px; box-shadow: 0 20px 40px 6px #000c; }
+  .board button { aspect-ratio: 1 / 0.82; border-radius: 6px; }
+  .board button::before, .space::before { left: 4px; right: 4px; }
+  .kl, .kr { top: 4px; bottom: 4px; }
+  .space { grid-column: 1 / -1; margin-top: 2px; }
   .side { grid-row: 3; align-self: start; }
   .pressing { padding: 1.4vh 0; }
   .groups { display: flex; flex-wrap: wrap; gap: 6px; }

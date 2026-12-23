@@ -11,7 +11,7 @@
 
 /* --pitch: from one step to the next. --lead: how far into a step its dot sits. --f: the step on screen */
 .stage { --pitch: 44vw; --lead: 12vw; position: relative; flex: 1; min-height: 0; }
-.track { position: absolute; inset: 0; transform: translateX(calc(var(--f) * var(--pitch) * -1)); transition: transform 0.75s cubic-bezier(0.6, 0, 0.2, 1); will-change: transform; }
+.track { position: absolute; inset: 0; transform: translateX(calc(var(--f, 0) * var(--pitch) * -1)); will-change: transform; }
 
 .step { position: absolute; z-index: 1; top: 3vh; left: calc(6vw + var(--i) * var(--pitch)); width: min(36vw, 640px); }
 .step b { display: block; font-size: clamp(90px, 22vh, 260px); font-weight: 800; font-stretch: 125%; line-height: 0.95; opacity: 0; translate: 0 6vh; }
@@ -33,8 +33,10 @@
 .wave { position: absolute; bottom: 3vh; left: calc(6vw + var(--lead) - var(--pitch)); width: calc(var(--units) * var(--pitch)); height: 11vh; pointer-events: none; }
 .wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; stroke-linecap: round; }
 .dim { opacity: 0.2; }
-/* cut off on the right, just at the current dot */
-.lit { clip-path: inset(-40px calc(100% - (var(--f) + 1) * var(--pitch)) -40px 0); transition: clip-path 0.75s cubic-bezier(0.6, 0, 0.2, 1); }
+/* The bright line shows only up to the current dot. Its box is squeezed from the right with scaleX and the line inside is
+   stretched back by the opposite amount, so only transforms change (no repaint). */
+.litBox { position: absolute; inset: 0; overflow: hidden; transform-origin: 0 50%; transform: scaleX(calc((var(--f, 0) + 1) / var(--units))); will-change: transform; }
+.litBox svg { transform-origin: 0 50%; transform: scaleX(calc(var(--units) / (var(--f, 0) + 1))); will-change: transform; }
 .dot { position: absolute; left: calc((var(--i) + 1) * var(--pitch)); width: 12px; height: 12px; border-radius: 50%; background: #6a6a6f; translate: -50% -50%; transition: scale 0.4s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.4s; }
 .passed { background: #fff; box-shadow: 0 0 14px #ffffffb0; }
 .now { scale: 1.8; }

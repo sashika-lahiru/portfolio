@@ -1,0 +1,16 @@
+/* the page after the laptop's last project. The work section ends with it full screen on the laptop, so the real one starts under it */
+.section { position: relative; height: 100vh; min-height: 600px; margin-top: -100vh; background: linear-gradient(#0c0c0d, #262629); overflow: hidden; }
+.preview { margin-top: 0; height: 100%; min-height: 0; }
+.page { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: max(104px, 13vh) 6vw 4vh; }
+.page h2 { margin-top: 14px; font-size: clamp(34px, min(6.6vw, 11.5vh), 132px); line-height: 0.98; }
+.areas { list-style: none; margin-top: clamp(28px, 7vh, 80px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; max-width: 1200px; }
+.areas li { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid #ffffff2e; }
+.areas small { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #ffffff80; }
+.areas b { font-size: clamp(20px, 3.2vh, 34px); font-weight: 700; font-stretch: 112%; line-height: 1.1; color: #fff; }
+.areas span { font-size: clamp(13px, 2vh, 18px); line-height: 1.4; color: #ffffffa6; }
+
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .page { padding: 80px 6vw 6vh; }
+  .page h2 { font-size: clamp(28px, min(9vw, 5.4vh), 60px); }
+  .areas { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}

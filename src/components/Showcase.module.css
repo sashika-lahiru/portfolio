@@ -1,4 +1,4 @@
-.section { --x: 0; --y: 0; height: 390vh; position: relative; }
+.section { --x: 0; --y: 0; height: 390vh; position: relative; z-index: 1; }
 .pin { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: #070707; }
 /* two screens tall. The top half (dark to white) is behind the first screen; it slides up so the
    bottom half (white to dark) is behind the laptop. */
@@ -51,9 +51,10 @@
 .hint { z-index: 2; left: 50%; translate: -50% 0; bottom: 16px; white-space: nowrap; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 4px; text-shadow: 0 1px 6px #000c; }
 
 /* one figure: smaller and to the right on the first screen, grows as you scroll */
-.stage { --enter: 0; --dock: 0px; position: absolute; left: 50%; bottom: 0; translate: calc(-50% + var(--x) * 36px * (1 - var(--enter))) calc((var(--y) + 0.5) * 12px * (1 - var(--enter))); width: 181.8vh; aspect-ratio: 1280 / 704; pointer-events: none;
+.section[data-covered] .screen article { visibility: hidden; }
+.stage { --enter: 0; --dock: 0px; position: absolute; left: 50%; bottom: 0; translate: calc(-50% + var(--x) * 36px * (1 - var(--enter)) + var(--zx, 0px)) calc((var(--y) + 0.5) * 12px * (1 - var(--enter)) + var(--zy, 0px)); width: 181.8vh; aspect-ratio: 1280 / 704; pointer-events: none;
   /* first screen: sit a little right of centre, but far enough left that the laptop stays clear of the card */
-  transform-origin: 56% 100%; transform: translateX(calc((1 - var(--enter)) * var(--shift) + var(--dock))) perspective(1600px) rotateY(calc(var(--x) * 8deg * (1 - var(--enter)))) scale(calc(0.86 + var(--enter) * 0.14)); }
+  transform-origin: 56% 100%; transform: translateX(calc((1 - var(--enter)) * var(--shift) + var(--dock))) perspective(1600px) rotateY(calc(var(--x) * 8deg * (1 - var(--enter)))) scale(calc((0.86 + var(--enter) * 0.14) * var(--zs, 1))); }
 .canvas { display: block; width: 100%; height: 100%; animation: rise 1.1s 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18vh); } }
 /* The desk sits in the bottom left corner: its legs and chair are cut by the photo's own edge, so it
@@ -66,34 +67,47 @@
 .line { position: absolute; left: 10%; right: 10%; top: 50%; height: 3px; background: #fff; box-shadow: 0 0 24px 8px #fff8; z-index: 3; animation: flash 0.6s ease-out both; }
 @keyframes flash { from { transform: scaleX(0); opacity: 1; } 70% { opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
 
-.theme { position: absolute; inset: 0; overflow: hidden; padding: 7cqw 6cqw; opacity: 0; transform: scale(1.08); transition: opacity 0.5s, transform 0.7s; }
+.theme { position: absolute; inset: 0; overflow: hidden; opacity: 0; transform: scale(1.08); transition: opacity 0.5s, transform 0.7s; }
 .theme.on { opacity: 1; transform: none; }
-.theme h3 { position: relative; z-index: 2; max-width: 56%; font-size: 7cqw; }
-.theme p { position: relative; z-index: 2; width: 44%; margin-top: 2.4cqw; font-size: 2.1cqw; line-height: 1.6; }
-.theme img { position: absolute; right: -3%; bottom: 0; width: 60%; height: auto; }
-.noir { background: radial-gradient(circle at 75% 20%, #4a3f22, #08070a 60%); color: #f5d77a; }
-.noir p { color: #fff; }
-.orange { background: #f08a1d; color: #fff; }
-.theme.orange h3 { font: 400 13cqw var(--font-script); }
-.particle { background: #0d0d0e; color: #fff; }
-.particle canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.theme.particle h3 { position: absolute; left: 6cqw; bottom: 13cqw; font-size: 3.4cqw; }
-.theme.particle p { position: absolute; left: 6cqw; bottom: 5cqw; }
-.light { background: #f6f4ef; color: #1a1a1b; }
-.theme.light h3 { color: #e8641a; }
 
-.caption { position: absolute; right: 3vw; bottom: 2vh; text-align: right; font-size: clamp(16px, 2vw, 28px); font-weight: 800; font-stretch: 125%; color: #f3f3f3; }
-.caption small { display: block; font-size: 12px; letter-spacing: 4px; }
+/* bottom right, on the dark part of the backdrop */
+.caption { position: absolute; right: 3vw; bottom: 3vh; width: max(180px, calc(50vw - 67vh - 6vw)); text-align: right; color: #f3f3f3; }
+/* the button that opens the real site */
+.visit { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 99px; background: #fff; color: #111; font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: auto; transition: translate 0.25s, box-shadow 0.25s; }
+.visit:hover { translate: 0 -2px; box-shadow: 0 8px 24px #ffffff40; }
+.caption small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 4px; }
+.caption h3 { margin-top: 6px; font-size: clamp(18px, 1.9vw, 30px); font-weight: 800; font-stretch: 125%; line-height: 1.1; }
+.caption p { margin-top: 8px; font-size: clamp(12px, 0.9vw, 15px); line-height: 1.5; opacity: 0.75; }
+@media (max-aspect-ratio: 18/10), (max-height: 800px) { .caption p { display: none; } }
 
-@media (max-width: 700px) {
+/* squarish landscape windows (like a 4:3 tablet): no room for the card, so the figure stays centred */
+@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 101/100) { .card { display: none; } .pin { --shift: 0px; } }
+
+/* phones, and tablets held upright: the figure is sized by the width instead of the height */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
   .card { display: none; }
   .desk { display: none; }
-  .giant { top: 27vh; font-size: 29vw; }
-  .script { left: 5vw; top: 40vh; }
-  .stage { width: 165vw; transform: scale(calc(0.9 + var(--enter) * 0.1)); }
-  .caption { top: 72px; bottom: auto; color: #141415; }
+  .giant { top: 30vh; font-size: 29vw; }
+  .script { left: 6vw; top: 21vh; }
+  /* the bottom edge of the video fades out: the body while the camera is tilted up, then the arm under the laptop */
+  .canvas { mask-image: linear-gradient(to bottom, #000 calc(100% - var(--cov, 0) * 34% - var(--mid, 0) * 8%), transparent 100%); }
+  /* 130vw is the widest the whole laptop fits across a phone. --hero is how much bigger the figure is on the first screen.
+     --mid (0 to 1) lifts the laptop to the middle of the space between the facts above it and the badges below it. */
+  /* --cov (0 to 1): the camera tilts up and zooms a little, so the video's top edge is the screen's top edge */
+  .stage { --hero: 1.27; --lift: max(0px, calc(52vh - 35.75vw - 98px)); width: 130vw;
+    transform: scale(calc((var(--hero) - var(--enter) * (var(--hero) - 1)) * (1 + var(--cov, 0) * 0.6) * var(--zs, 1)));
+    translate: calc(-50% + var(--x) * 36px * (1 - var(--enter)) + var(--zx, 0px)) calc((var(--y) + 0.5) * 12px * (1 - var(--enter)) - var(--mid, 0) * var(--lift) - var(--cov, 0) * max(0px, calc(100vh - 114.4vw)) + var(--zy, 0px)); }
+  .caption { top: 72px; bottom: auto; width: auto; color: #141415; }
+  .caption p { display: none; }
+  /* title and button share a row, so the button never covers the cards below */
+  .caption { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 12px; }
+  .caption small { width: 100%; }
+  .visit { background: #111; color: #fff; margin: 4px 0 0; padding: 6px 13px; font-size: 12px; }
   .section .pin { min-height: 100vh; }
 }
+
+/* phones: a big figure on the first screen, settling to the laptop's size as it comes up */
+@media (max-width: 700px) { .stage { --hero: 2; } }
 
 /* text motion on the first screen and on the laptop */
 @keyframes float { 50% { transform: translateY(-8px) rotate(2deg); } }
@@ -105,8 +119,9 @@
 .cardFace dl div:nth-child(3) { animation-delay: 3.29s; }
 .cardFace dl div:nth-child(4) { animation-delay: 3.41s; }
 @keyframes slideIn { from { opacity: 0; translate: 14cqw 0; } }
-.theme h3, .theme p { opacity: 0; translate: 0 6cqw; transition: opacity 0.6s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.theme.on h3 { opacity: 1; translate: 0 0; transition-delay: 0.2s; }
-.theme.on p { opacity: 1; translate: 0 0; transition-delay: 0.34s; }
-.caption { animation: capIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.caption { animation: capIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; opacity: max(0, calc(1 - var(--sw, 0) * 2.4)); }
+/* the next section on the laptop screen: --zf is the scale at full screen, so the sizes below land on the real section's */
+.next { position: absolute; inset: 0; z-index: 2; background: linear-gradient(#0c0c0d, #262629); pointer-events: none; overflow: hidden; translate: 0 calc((1 - var(--sw, 0)) * 101%); }
+/* the real page, as wide and tall as the window and shrunk by 1/--zf: when the laptop has grown by --zf it is exactly the window */
+.nextPage { position: absolute; left: 50%; top: 50%; width: calc(var(--pw, 1280) * 1px); height: calc(var(--ph, 720) * 1px); translate: -50% -50%; scale: calc(1 / var(--zf, 1)); }
 @keyframes capIn { from { opacity: 0; translate: 40px 0; } }

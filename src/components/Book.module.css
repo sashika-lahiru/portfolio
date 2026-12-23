@@ -1,0 +1,89 @@
+/* a section whose picture stays on screen: reaching it plays the camera move by itself, then the book's pages show the story */
+.section { position: relative; height: 340vh; background: #262629; --intro: 1; --page: 0; --close: 0; --open: 1; }
+.pin { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: linear-gradient(#262629, #121214); }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 52%; scale: calc((1 + var(--open, 1) * 0.16) * (1 + var(--close, 0) * 0.14)); }
+
+/* the text on the laptop's screen: laid out 1200 x 764 and moved/scaled onto the screen by the script, so it stays on the laptop until the laptop is out of the picture */
+.screenText { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; pointer-events: none; overflow: hidden; }
+.achievements { position: absolute; left: 160px; top: 150px; width: 410px; }
+.achievements p, .phoneAchievements p { font-family: var(--font-script), cursive; font-size: 34px; letter-spacing: 1px; line-height: 1; color: #fff; margin-bottom: 14px; }
+.achievements ol, .phoneAchievements ol { list-style: none; display: grid; gap: 0; }
+.achievements li, .phoneAchievements li { display: grid; grid-template-columns: 64px 1fr; column-gap: 10px; align-items: baseline; padding: 8px 0 7px; border-top: 1px solid #ffffff38; }
+.achievements b, .phoneAchievements b { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #ffffff8c; }
+.achievements strong, .phoneAchievements strong { display: block; font-size: 21px; font-weight: 700; font-stretch: 112%; line-height: 1.15; color: #fff; }
+.achievements small, .phoneAchievements small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: #ffffffa6; }
+.screenHead { position: absolute; right: 140px; top: 430px; text-align: right; }
+.screenHead h2 { margin-top: 10px; font-size: 52px; line-height: 0.98; }
+.phoneAchievements { display: none; }
+
+/* on phones the headline (below) stays in the corner of the picture */
+.intro { position: absolute; right: 6vw; bottom: max(90px, 13vh); text-align: right; opacity: var(--intro); translate: 0 calc((1 - var(--intro)) * -24px); pointer-events: none; }
+.intro h2 { margin-top: 14px; font-size: clamp(34px, min(6.6vw, 11.5vh), 132px); line-height: 0.98; }
+.intro { display: none; }
+
+/* the two pages: ink on cream, over the last frame. Every page of the book is stacked here; the one in view is shown, and a turning sheet carries a page across the spine */
+.spread { position: absolute; inset: 11% 11% 9%; perspective: 2600px; pointer-events: none; color: #2b2118; }
+.pageL, .pageR { position: absolute; top: 0; bottom: 0; width: 46%; }
+.pageL { left: 0; }
+.pageR { right: 0; }
+.sheet { position: absolute; top: -12%; bottom: -10%; left: 50%; right: -6%; transform-origin: 0 50%; transform-style: preserve-3d; visibility: hidden; will-change: transform; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face::before, .face::after { content: ""; position: absolute; inset: 0; }
+.face::before { opacity: var(--paper, 0); }
+.face::after { opacity: var(--shade, 0); }
+.front::before { background: linear-gradient(90deg, #cdb890 0%, #e8d9b8 9%, #efe3c8 55%, #e3d3ae 100%); }
+.front::after { background: linear-gradient(90deg, rgb(43 27 8 / 0.55), rgb(43 27 8 / 0) 75%); }
+.back { transform: rotateY(180deg); }
+.back::before { background: linear-gradient(90deg, #e3d3ae 0%, #efe3c8 45%, #e8d9b8 91%, #cdb890 100%); }
+.back::after { background: linear-gradient(270deg, rgb(43 27 8 / 0.55), rgb(43 27 8 / 0) 75%); }
+.inner { position: absolute; top: 9.836%; bottom: 8.197%; width: 82.143%; }
+.front .inner { left: 7.143%; }
+.back .inner { left: 10.714%; }
+.hint { position: absolute; left: 0; right: 0; bottom: -5.5%; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #5a3d1c; opacity: calc(var(--hint, 0) * 0.8); }
+.dots { position: absolute; left: 0; right: 0; bottom: -9%; display: flex; justify-content: center; gap: 10px; opacity: var(--page); }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: #5a3d1c; opacity: 0.25; }
+.leaf { min-width: 0; padding: 4vh 2% 0; display: flex; flex-direction: column; justify-content: flex-start; }
+.label { font-family: var(--font-script), cursive; font-size: clamp(30px, 5.6vh, 60px); letter-spacing: 1px; line-height: 1; margin-bottom: clamp(10px, 2.6vh, 26px); color: #5a3d1c; opacity: var(--page); translate: 0 calc((1 - var(--page)) * 14px); }
+.leaf ol { list-style: none; display: grid; gap: clamp(8px, 2.2vh, 22px); }
+/* photos stuck on a page, like a scrapbook */
+.photos { display: grid; gap: clamp(14px, 3vh, 30px); padding: 0 3%; }
+.photo { position: relative; margin: 0; padding: 7px 7px 0; background: #fbf6ea; box-shadow: 0 8px 18px #2b1b0840, 0 1px 3px #2b1b0840; rotate: var(--tilt, 0deg); opacity: var(--page); translate: 0 calc((1 - var(--page)) * 18px); }
+.photo::before { content: ""; position: absolute; left: 50%; top: -9px; width: 72px; height: 18px; translate: -50% 0; rotate: -3deg; background: #e6d7a8b3; }
+.photo img { display: block; width: 100%; height: clamp(110px, 24vh, 250px); object-fit: cover; }
+.photo figcaption { padding: 8px 2px 10px; font-size: clamp(11px, 1.7vh, 14px); font-weight: 700; letter-spacing: 0.4px; color: #4a341a; }
+.leaf li { --t: clamp(0, calc(var(--page) * 2.4 - var(--i) * 0.2), 1); display: grid; grid-template-columns: clamp(70px, 8vw, 130px) 1fr; column-gap: 14px; align-items: baseline; padding-top: clamp(8px, 1.8vh, 16px); border-top: 1px solid #2b21182e; opacity: var(--t); translate: 0 calc((1 - var(--t)) * 16px); }
+.leaf b { font-size: clamp(11px, 1.7vh, 14px); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8a6a3f; }
+.leaf strong { display: block; font-size: clamp(16px, 3.1vh, 30px); font-weight: 700; font-stretch: 112%; line-height: 1.15; }
+.leaf small { display: block; margin-top: 4px; font-size: clamp(12px, 2.1vh, 18px); line-height: 1.35; opacity: 0.72; }
+
+/* phones: the video sits in a band, and the pages become one card over it */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .screenText { display: none; }
+  .intro { display: block; }
+  .phoneAchievements { display: block; position: absolute; left: 6vw; right: 6vw; bottom: 7vh; opacity: calc(1 - var(--gone, 0)); pointer-events: none; }
+  .phoneAchievements p { font-size: 26px; margin-bottom: 8px; }
+  .phoneAchievements li { grid-template-columns: 54px 1fr; padding: 6px 0 5px; }
+  .phoneAchievements b { font-size: 11px; letter-spacing: 1px; }
+  .phoneAchievements strong { font-size: 15px; }
+  .phoneAchievements small { display: none; }
+  .intro { top: 80px; bottom: auto; right: auto; left: 6vw; text-align: left; }
+  .intro h2 { font-size: clamp(28px, min(9vw, 5.4vh), 60px); }
+  .spread { inset: 12% 5% 6%; display: grid; grid-template-rows: auto auto; align-content: start; row-gap: 10px; background: #f4ead6; border-radius: 14px; padding: 16px 16px 26px; opacity: var(--page); overflow: hidden; perspective: none; }
+  .pageL, .pageR { position: static; width: auto; }
+  .pageL { grid-area: 1 / 1; }
+  .pageR { grid-area: 2 / 1; }
+  .sheet { display: none; }
+  .hint { display: none; }
+  .leaf ol { gap: 4px; }
+  .leaf li { padding-top: 6px; }
+  .leaf small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  .dots { position: absolute; bottom: 12px; }
+  .leaf { justify-content: flex-start; padding: 0; }
+  .leaf li { grid-template-columns: 70px 1fr; }
+  .label { font-size: 26px; margin-bottom: 8px; }
+  .leaf strong { font-size: 15px; }
+  .photos { gap: 12px; padding: 0 2%; }
+  .photo img { height: 11vh; }
+  .photo figcaption { font-size: 10px; padding: 5px 2px 6px; }
+  .leaf small { font-size: 12px; }
+}

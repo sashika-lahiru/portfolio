@@ -32,3 +32,6 @@ html.fx [data-fx='keys']:not([data-in]) button { opacity: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .loader { display: none; }
 }
+
+/* how far a keyboard key stands up (1 = up, 0 = flat), so it can ease when pressed */
+@property --k { syntax: "<number>"; inherits: false; initial-value: 1; }

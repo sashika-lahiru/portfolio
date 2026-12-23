@@ -1,0 +1,40 @@
+/* the message form: one dark page, text on the left, the form card on the right */
+.talk { position: relative; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: 6vw; align-items: center; padding: 14vh 6vw 10vh; background: linear-gradient(#444448, #17171a); }
+.intro h2 { font-size: clamp(40px, 6vw, 96px); margin-top: 16px; line-height: 0.98; }
+.lead { margin-top: 22px; max-width: 34em; font-size: clamp(15px, 1.15vw, 19px); line-height: 1.5; opacity: 0.8; }
+.lines { list-style: none; margin-top: 34px; display: grid; gap: 0; max-width: 30em; }
+.lines li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; padding: 12px 0; border-top: 1px solid #ffffff2e; font-size: clamp(15px, 1.1vw, 18px); }
+.lines small { font-size: 11px; font-weight: 700; letter-spacing: 3px; opacity: 0.6; }
+.lines a { text-decoration: underline; text-decoration-color: #ffffff59; text-underline-offset: 4px; }
+.lines a:hover { text-decoration-color: #fff; }
+
+.card { display: grid; gap: 20px; padding: clamp(20px, 2.4vw, 38px); border: 1px solid #ffffff2e; border-radius: 22px; background: #0c0c0d99; }
+.card label { display: grid; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; }
+.card input, .card textarea { width: 100%; padding: 14px 16px; border: 1px solid #ffffff40; border-radius: 12px; background: #ffffff12; color: #fff; font: 500 16px var(--font-sans); letter-spacing: 0; text-transform: none; resize: vertical; }
+.card input::placeholder, .card textarea::placeholder { color: #ffffff73; }
+.card input:focus, .card textarea:focus { outline: 2px solid #fff; outline-offset: 2px; background: #ffffff1c; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.kinds, .topics { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds legend, .topics legend { width: 100%; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; }
+.topics legend span { text-transform: none; letter-spacing: 0; opacity: 0.6; font-weight: 500; }
+.kinds button, .topics button { padding: 0.6em 1.2em; border: 1px solid #fff8; border-radius: 99px; background: #ffffff1a; color: #fff; font: 600 14px var(--font-sans); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.kinds button:hover, .topics button:hover { background: #ffffff33; }
+.kinds button.on, .topics button.on { background: #fff; color: #18181a; }
+
+.bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.submit { padding: 0.95em 1.9em; border: 0; border-radius: 99px; background: #fff; color: #18181a; font: 800 16px var(--font-sans); cursor: pointer; transition: opacity 0.2s, scale 0.2s; }
+.submit:hover { scale: 1.03; }
+.submit:disabled { opacity: 0.6; cursor: progress; scale: 1; }
+.problem { flex: 1 1 260px; font-size: 14px; line-height: 1.4; color: #ffd3d3; }
+.problem a { text-decoration: underline; }
+.done { font-size: clamp(28px, 3.2vw, 48px); font-weight: 800; font-stretch: 112%; line-height: 1.05; }
+.again { justify-self: start; padding: 0.7em 1.4em; border: 1px solid #fff8; border-radius: 99px; background: transparent; color: #fff; font: 700 14px var(--font-sans); cursor: pointer; }
+.again:hover { background: #ffffff26; }
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .talk { grid-template-columns: minmax(0, 1fr); row-gap: 40px; padding: 12vh 6vw 8vh; }
+  .two { grid-template-columns: 1fr; }
+  .lines li { grid-template-columns: 90px 1fr; }
+}

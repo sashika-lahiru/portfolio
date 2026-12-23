@@ -75,7 +75,6 @@ export default function Contact() {
     setPicked((list) => (list.includes(tag) ? list.filter((t) => t !== tag) : [...list, tag]));
   };
 
-  const subject = picked.length ? `?subject=${encodeURIComponent(`Project: ${picked.join(", ")}`)}` : "";
   return (
     <section id="contact" ref={section} className={s.contact}>
       <p className="kicker" data-fx="up">START A PROJECT</p>
@@ -88,7 +87,7 @@ export default function Contact() {
         </button>
       ))}
       <footer className={s.footer} data-fx="up">
-        <a className={s.send} href={`mailto:${profile.email}${subject}`}>Send a message →</a>
+        <a className={s.send} href="#talk" onClick={() => window.dispatchEvent(new CustomEvent("talk-topics", { detail: picked }))}>Send a message →</a>
         <a href={profile.github}>GitHub</a>
         <a href={profile.linkedin}>LinkedIn</a>
         <span>Tap the tags you need, or throw them around.</span>

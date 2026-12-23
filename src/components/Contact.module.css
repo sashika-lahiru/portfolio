@@ -2,7 +2,16 @@
 .contact h2 { font-size: clamp(40px, 7vw, 108px); margin-top: 16px; }
 .pill { position: absolute; left: 0; top: 0; padding: 0.95em 1.6em; border: 1px solid #fff8; border-radius: 99px; background: #ffffff1f; color: #fff; font: 600 clamp(15px, 1.15vw, 22px) var(--font-sans);
   cursor: grab; touch-action: none; user-select: none; will-change: transform; transform: translate(0, -200px); }
-.pill.picked { background: #ffd66b; color: #18181a; }
+.pill.picked { background: #fff; color: #18181a; }
+
+/* phones: fewer, smaller tags and a taller section, so the pile never reaches the heading */
+@media (max-width: 700px) {
+  .contact { min-height: 800px; }
+  .contact h2 { font-size: clamp(34px, 10vw, 60px); }
+  .pill { padding: 0.75em 1.25em; font-size: 14px; }
+  .pill:nth-child(n+11) { display: none; }
+  .footer { gap: 12px 20px; font-size: 14px; }
+}
 .footer { position: absolute; left: 6vw; right: 6vw; bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: clamp(14px, 0.95vw, 18px); }
 .send { padding: 0.95em 1.9em; border-radius: 99px; background: #fff; color: #18181a; font-weight: 800; }
 .footer span { opacity: 0.7; }
