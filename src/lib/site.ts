@@ -5,5 +5,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 export const siteTitle = "Saranga Lahiru | Full-Stack Developer in Colombo, Sri Lanka";
+// shorter text for link previews (WhatsApp, LinkedIn, X show about 125 characters)
+export const shareDescription = "Full-stack developer in Colombo, Sri Lanka, building web and mobile apps with React, Golang and Flutter.";
 export const siteDescription =
   "Full-stack developer in Colombo, Sri Lanka. Associate Software Engineer at FinTech Hive, building web and mobile apps with React, Golang and Flutter.";

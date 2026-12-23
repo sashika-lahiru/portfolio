@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, Caveat_Brush } from "next/font/google";
 import { profile, skills } from "@/data/portfolio";
-import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { shareDescription, siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans" });
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     url: "/",
     siteName: profile.name,
     title: siteTitle,
-    description: siteDescription,
+    description: shareDescription,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
+  twitter: { card: "summary_large_image", title: siteTitle, description: shareDescription },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
